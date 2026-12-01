@@ -53,7 +53,9 @@
 터미널(PowerShell 또는 명령 프롬프트)에서 해당 폴더로 이동한 뒤 인증 스크립트를 실행합니다:
 
 ```bash
-cd C:\Users\won05\kakao-weather-bot
+git clone https://github.com/Jungur1/kakao-weather-bot.git
+cd kakao-weather-bot
+python -m pip install -r requirements.txt
 python setup_kakao.py
 ```
 
@@ -79,7 +81,7 @@ python main.py
 1. [GitHub](https://github.com)에 로그인 후 새로운 저장소(New repository)를 만듭니다 (Private 저장소 권장).
 2. 로컬 프로젝트를 GitHub 저장소로 푸시합니다:
    ```bash
-   cd C:\Users\won05\kakao-weather-bot
+   cd kakao-weather-bot
    git init
    git add .
    git commit -m "feat: KakaoTalk daily morning weather bot"
