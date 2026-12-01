@@ -1,0 +1,31 @@
+name: Daily Morning Weather Briefing
+
+on:
+  schedule:
+    # 매일 아침 07:30 KST (한국 시간 = UTC 22:30)
+    - cron: '30 22 * * *'
+  # GitHub 웹페이지에서 [Run workflow] 버튼으로 언제든지 수동 테스트 가능
+  workflow_dispatch:
+
+jobs:
+  weather_briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 파이썬 환경 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 날씨 브리핑 생성 및 카카오톡 전송
+        env:
+          KAKAO_CLIENT_ID: ${{ secrets.KAKAO_CLIENT_ID }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          LOCATION_NAME: ${{ secrets.LOCATION_NAME || '서울 성북구 안암동 5가' }}
+          LATITUDE: ${{ secrets.LATITUDE || '37.58685' }}
+          LONGITUDE: ${{ secrets.LONGITUDE || '127.02755' }}
+        run: |
+          python main.py
